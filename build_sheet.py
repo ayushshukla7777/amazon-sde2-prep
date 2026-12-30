@@ -19,6 +19,7 @@ SOURCES = [
     ("01-30-day-plan.md", "README.md"),
     ("02-lp-stories.md", "README.md"),
     ("03-tracker.md", "README.md"),
+    ("04-dsa-sheet.md", "README.md"),
 ]
 OUT = HERE / "pack.html"
 

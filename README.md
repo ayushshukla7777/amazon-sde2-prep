@@ -11,6 +11,7 @@ hitting the floor is a winning week. Floor = 10 min (one re-solve from memory + 
 2. [`01-30-day-plan.md`](01-30-day-plan.md) — the day-by-day plan with the exact problem/design/behavioural task for each day.
 3. [`02-lp-stories.md`](02-lp-stories.md) — the story bank: 16 LPs, STAR-L template, mining prompts, rehearsal protocol. **Write these in week 1 — LPs are 2–3 questions in every round.**
 4. [`03-tracker.md`](03-tracker.md) — the checkbox tracker, failed-problem re-solve list, mock log.
+5. [`04-dsa-sheet.md`](04-dsa-sheet.md) — the DSA problem sheet: the core 55 by pattern, Tier 2/3, the 2026 reported questions, pattern triggers, code templates, the 45-minute answer script.
 
 Open the whole pack in a browser: `xdg-open ~/notes/amazon-sde2/pack.html` (rebuild with
 `python3 ~/notes/amazon-sde2/build_sheet.py`).
