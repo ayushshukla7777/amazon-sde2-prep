@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon SDE II — 30-day prep pack</title>
+<style>
+:root{--bg:#0d1524;--panel:#121d31;--text:#e8f1ff;--muted:#9db3cf;--accent:#8b7cf6;
+      --line:#24344f;--code:#0a1120;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+     font:16px/1.65 ui-sans-serif,system-ui,'Segoe UI',Roboto,Arial,sans-serif;}
+a{color:#9fc4ff}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:260px;
+    padding:22px 16px;border-right:1px solid var(--line);background:var(--panel);flex:none}
+nav .brand{font-weight:800;letter-spacing:.02em;margin-bottom:14px}
+nav .brand small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:3px 6px;border-radius:6px}
+nav a:hover{color:var(--text);background:#1b2942}
+nav a.lvl1{color:var(--text);font-weight:700;margin-top:14px;font-size:14px}
+main{flex:1;min-width:0;padding:34px 46px 90px;max-width:940px}
+h1{font-size:30px;line-height:1.2;margin:46px 0 6px;color:#fff}
+h1:first-child{margin-top:0}
+h2{font-size:21px;margin:34px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:24px 0 8px;color:#cfe0f8}
+p,li{color:#dbe7f7}
+strong{color:#fff}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid var(--accent);
+           background:#131f33;color:var(--muted);border-radius:0 8px 8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+     background:var(--code);padding:1px 5px;border-radius:5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto}
+pre code{background:none;padding:0;font-size:12.5px;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;
+   letter-spacing:.04em;border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#101a2c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+@media (max-width:900px){nav{display:none}main{padding:22px 18px 60px}}
+@media print{nav{display:none}body{background:#fff;color:#111}main{max-width:none}
+  h1,h2,h3,strong,p,li,td,th{color:#111}tr:nth-child(even) td{background:#f5f5f5}
+  code,pre{background:#f3f3f3;color:#111}blockquote{background:#f7f7f7;color:#333}}
+</style></head>
+<body><div class="layout">
+<nav><div class="brand">Amazon SDE II<small>30-day prep pack · built 2026-12-30</small></div><a class="lvl1" href="#amazon-sde-ii-l5-30-day-prep-pack">Amazon SDE II (L5) — 30-day prep pack</a><a class="lvl2" href="#the-one-screen-summary">The one-screen summary</a><a class="lvl2" href="#rules-for-the-30-days">Rules for the 30 days</a><a class="lvl1" href="#what-amazon-sde-ii-l5-actually-asks-india-loop-2026">What Amazon SDE II (L5) actually asks — India loop, 2026</a><a class="lvl2" href="#1-the-funnel">1. The funnel</a><a class="lvl2" href="#2-round-by-round-what-it-is-really-scoring">2. Round by round — what it is really scoring</a><a class="lvl2" href="#3-the-leadership-principles-16-as-listed-nov-2026">3. The Leadership Principles (16, as listed Nov 2026)</a><a class="lvl2" href="#4-how-candidates-get-rejected-from-the-same-reports">4. How candidates get rejected (from the same reports)</a><a class="lvl2" href="#5-questions-to-ask-them-have-23-ready">5. Questions to ask them (have 2–3 ready)</a><a class="lvl1" href="#the-30-day-plan">The 30-day plan</a><a class="lvl2" href="#week-1-baseline-story-bank-dsa-patterns-1">Week 1 — Baseline, story bank, DSA patterns 1</a><a class="lvl2" href="#week-2-trees-graphs-lld-1-hld-framework-stories-46">Week 2 — Trees, graphs, LLD #1, HLD framework, stories 4–6</a><a class="lvl2" href="#week-3-binary-search-dp-hld-1-lld-2-first-mock-apply">Week 3 — Binary search, DP, HLD #1, LLD #2, first mock, APPLY</a><a class="lvl2" href="#week-4-second-third-mock-weakest-topics-pass-lp-polish-retest">Week 4 — Second + third mock, weakest-topics pass, LP polish, retest</a><a class="lvl2" href="#done-definition-per-round-how-you-know-youre-ready">"Done" definition per round (how you know you're ready)</a><a class="lvl2" href="#the-floor-day-any-wrecked-day-10-minutes-still-a-passing-day">The floor day (any wrecked day) — 10 minutes, still a passing day</a><a class="lvl2" href="#if-the-amazon-oa-lands-early">If the Amazon OA lands early</a><a class="lvl2" href="#after-day-30-the-two-weeks-before-the-loop-if-its-scheduled">After day 30 (the two weeks before the loop, if it's scheduled)</a><a class="lvl1" href="#lp-story-bank-star-l">LP story bank — STAR-L</a><a class="lvl2" href="#the-template-write-in-this-order-exactly">The template (write in this order, exactly)</a><a class="lvl2" href="#story-bank-fill-this-table-in-week-1-target-810-rows">Story bank — fill this table in week 1 (target 8–10 rows)</a><a class="lvl2" href="#story-mining-12-raw-moments-from-your-career-do-this-on-day-2-60-min">Story mining — 12 raw moments from your career (do this on Day 2, 60 min)</a><a class="lvl2" href="#rehearsal-protocol-daily-peb2-5-min">Rehearsal protocol (daily PEB2, 5 min)</a><a class="lvl2" href="#where-each-lp-maps-for-the-follow-up-which-principle-is-this">Where each LP maps (for the follow-up "which principle is this?")</a><a class="lvl1" href="#tracker-30-days">Tracker — 30 days</a><a class="lvl2" href="#daily">Daily</a><a class="lvl2" href="#problem-log-failed-re-solve-after-3-7-days">Problem log (failed → re-solve after 3 &amp; 7 days)</a><a class="lvl2" href="#mock-log">Mock log</a><a class="lvl2" href="#weekly-review-sunday-5-min-inside-life-os-reset">Weekly review (Sunday, 5 min inside Life OS reset)</a></nav>
+<main><section id="sec-README.md"><h1 id="amazon-sde-ii-l5-30-day-prep-pack">Amazon SDE II (L5) — 30-day prep pack</h1>
+<blockquote>
+<p>Hosted: https://amazon-sde2-prep.onrender.com · repo: https://github.com/ayushshukla7777/amazon-sde2-prep</p>
+</blockquote>
+<p><em>Built 2026-12-30. Sits inside your Life OS: the study is your <strong>ROCK</strong> block for the next 30 days.
+One 60-min block on weekdays, one 2–2.5 h block on Saturday, rest on Sunday. 80% rule: ≥5 of 7 days
+hitting the floor is a winning week. Floor = 10 min (one re-solve from memory + one LP story aloud).</em></p>
+<p><strong>Read in this order:</strong>
+1. <a href="00-amazon-loop.md"><code>00-amazon-loop.md</code></a> — what the loop actually is in India in 2026, what each round scores, the LP list, the real questions reported, how people get rejected.
+2. <a href="01-30-day-plan.md"><code>01-30-day-plan.md</code></a> — the day-by-day plan with the exact problem/design/behavioural task for each day.
+3. <a href="02-lp-stories.md"><code>02-lp-stories.md</code></a> — the story bank: 16 LPs, STAR-L template, mining prompts, rehearsal protocol. <strong>Write these in week 1 — LPs are 2–3 questions in every round.</strong>
+4. <a href="03-tracker.md"><code>03-tracker.md</code></a> — the checkbox tracker, failed-problem re-solve list, mock log.</p>
+<p>Open the whole pack in a browser: <code>xdg-open ~/notes/amazon-sde2/pack.html</code> (rebuild with
+<code>python3 ~/notes/amazon-sde2/build_sheet.py</code>).</p>
+<h2 id="the-one-screen-summary">The one-screen summary</h2>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Length</th>
+<th>What's asked</th>
+<th>Weight in this plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online assessment</td>
+<td>~2 h</td>
+<td>2 coding problems (LC medium) + work simulation + work-style survey. 2026 variants: repo debugging with an AI helper</td>
+<td>week 3 apply</td>
+</tr>
+<tr>
+<td>DSA + LP</td>
+<td>60 min</td>
+<td>1–2 LC medium, sometimes hard; runnable code, dry-run, complexity; 15–30 min LPs</td>
+<td>45% of study time</td>
+</tr>
+<tr>
+<td>LLD + LP</td>
+<td>60 min</td>
+<td>Model a small system in classes; <strong>the extensibility follow-up is the real question</strong></td>
+<td>20%</td>
+</tr>
+<tr>
+<td>HLD + LP</td>
+<td>60 min</td>
+<td>API, data model, storage, caching, fan-out, failure handling</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Bar Raiser + LP</td>
+<td>60 min</td>
+<td>Project deep-dive (trade-offs, your part, measured impact) + often a short DSA</td>
+<td>15% (LP + project)</td>
+</tr>
+</tbody>
+</table>
+<p>Assumed timeline: apply → OA in ~5 days → recruiter call ~4 days after → <strong>ask for one week to
+prepare</strong> → 4 rounds can land in 5 days → verdict ~3 days later.</p>
+<h2 id="rules-for-the-30-days">Rules for the 30 days</h2>
+<ul>
+<li><strong>One block, one target.</strong> Do not restructure the plan (re-planning is procrastination in a suit).</li>
+<li><strong>Every problem you fail goes on the re-solve list</strong> and gets re-solved from memory after 3 days and again after 7.</li>
+<li><strong>Talk out loud</strong> in every practice problem — the interview is scored on reasoning, not on typing.</li>
+<li><strong>Applications are a 15-min PEBBLE, not a rock.</strong> 3 referral messages + 5 applications a day from day 12. Amazon: apply on day 15 so the OA lands while DSA is fresh, not before.</li>
+<li><strong>Mocks: at least one per week from week 3.</strong> Ask Hermes to run it (see plan, D20/D26/D27).</li>
+<li>Sunday = rest + weekly reset (Life OS). Never two zero days in a row.</li>
+</ul></section><section id="sec-00"><h1 id="what-amazon-sde-ii-l5-actually-asks-india-loop-2026">What Amazon SDE II (L5) actually asks — India loop, 2026</h1>
+<p><em>Sources: ~10 public 2026 interview reports (Bengaluru/Hyderabad) + Amazon's own prep pages. Teams differ —
+treat this as a field report, not a rulebook.</em></p>
+<h2 id="1-the-funnel">1. The funnel</h2>
+<pre><code>Apply (Amazon.jobs / LinkedIn / referral)
+   ↓ ~5 days
+Online Assessment  (~2 h)
+   ↓ ~4 days → recruiter call → ASK FOR ONE WEEK TO PREPARE
+   ↓ (some candidates: one 45-min phone screen)
+Loop — 4 interviews × 60 min (often all within 5 days; sometimes one in-person day)
+   ├─ R1  DSA + Leadership Principles
+   ├─ R2  Low-level design + LP
+   ├─ R3  High-level design + LP
+   └─ R4  Bar Raiser (project deep-dive, sometimes a DSA)
+   ↓ ~3 days
+Verdict / offer
+</code></pre>
+<p>Real 2026 example: applied → OA in 5 days → recruiter called 4 days later → asked for a week →
+4 rounds done in 5 days → verdict 3 days later. <strong>Recruiters almost always grant a week.</strong> Use it.</p>
+<p>Comp anchor (levels.fyi, Dec 2026): <strong>SDE II / L5 in India ≈ ₹63 LPA median total comp.</strong></p>
+<hr />
+<h2 id="2-round-by-round-what-it-is-really-scoring">2. Round by round — what it is really scoring</h2>
+<h3 id="online-assessment-2-h">Online Assessment (~2 h)</h3>
+<ul>
+<li><strong>2 coding problems</strong> (LeetCode medium; typical: Longest Consecutive Sequence, Remove Duplicates from
+  Sorted Array II, Ones and Zeroes-style subset DP, Jump Game VI in disguise, lexicographically largest
+  sequence after sorting a window of size K, Maximum Coins from K Consecutive Bags LC 3413) <strong>with a real compiler</strong>.</li>
+<li><strong>Work simulation</strong> (~15 min) + <strong>two work-style surveys</strong>. They are scored against the Leadership
+  Principles. Answer as yourself and consistently — trying to "say what they want" makes your profile inconsistent.</li>
+<li><strong>2026 variants</strong>: one coding problem replaced by an <strong>AI-assisted debugging task</strong> (failing tests + an AI
+  helper) or a <strong>repository task</strong> (fix moderation/rate-limiting in an existing API without breaking
+  behaviour). Have your testing/reading-an-unfamiliar-repo muscle ready.</li>
+</ul>
+<h3 id="dsa-round-60-min-lps">DSA round (60 min, + LPs)</h3>
+<p>A typical 2026 DSA round is <strong>1–2 medium problems, occasionally a hard</strong> (reported: LCA in a binary tree,
+Course Schedule with a "batch of courses only if valid" variant, ad server with priorities/show-limits/cooldowns,
+Search in Rotated Sorted Array). What is scored:
+1. <strong>Clarify before coding</strong> — inputs, constraints, edge cases (empty, 1 element, duplicates, overflow, size 10^9).
+2. <strong>Think out loud</strong> — state the brute force, the observation that beats it, then complexity.
+3. <strong>Write runnable, syntactically correct code in the editor</strong> — not pseudocode. Plain editor, no compiler in some rounds.
+4. <strong>Dry-run the code on a small example</strong> — several 2026 reports say interviewers cared about the dry run as much as the final complexity.
+5. <strong>Test</strong>: name the edge cases and walk them.
+6. <strong>Complexity</strong>: time and space, for your solution and the one you improved on.
+   Then 15–30 min of LPs, usually at the start.</p>
+<h3 id="low-level-design-round-60-min-lps">Low-level design round (60 min, + LPs)</h3>
+<p>Model a small system <strong>in classes</strong>, explain how it extends, and often write some code.
+Reported 2026 LLD questions:
+- <strong>Return/refund resolution system</strong> — returns &amp; refunds today, gift cards later, rules varying by category and marketplace
+- <strong>BookMyShow-style ticket booking</strong> (design discussion, no code)
+- <strong>Linux <code>find</code> command API</strong> (Hiring Manager round — design the API, not the regex)
+- Wallet, Splitwise, rate limiter, parking lot (already in <code>~/notes/lld</code> — reusable)</p>
+<blockquote>
+<p><strong>The extensibility follow-up is the real question.</strong> Reach for a strategy / rules interface early so
+"now add gift cards" is one new class, not a rewrite. Say your extension points out loud.</p>
+</blockquote>
+<h3 id="high-level-design-round-60-min-lps">High-level design round (60 min, + LPs)</h3>
+<p>A system at scale: API, data model, storage choice, caching, fan-out, failure handling. Reported 2026 HLD questions:
+- <strong>News feed</strong> with the celebrity fan-out problem
+- <strong>Music streaming</strong> with search and recommendations
+- <strong>Online multiplayer Battleship</strong> with ranked matchmaking and multi-region play
+- <strong>Stock-broker style order system</strong>
+- <strong>AWS price estimation</strong> system with corporate discounts
+How to run the 45 min: <strong>constraints first</strong> (QPS, data size, read/write ratio, latency) → say assumptions aloud
+→ API → data model → box diagram → storage choice → cache → fan-out → failure/skew → trade-off summary.
+Interviewer follow-ups are hints about what they want covered — answer the hint, not the last sentence.</p>
+<h3 id="bar-raiser-round-60-min-lps">Bar Raiser round (60 min, + LPs)</h3>
+<p>An interviewer from outside the team with veto power; you usually don't know who it is.
+<strong>Often a project deep-dive</strong>: your architecture, trade-offs, what <em>you</em> personally built, and measured impact
+(numbers). Can end with a short DSA (Search in Rotated Sorted Array appeared in the last 10 minutes).
+<strong>Prepare one project you can go three levels deep on</strong>: what you built, what you'd change now, the numbers, the disagreement
+you handled.</p>
+<hr />
+<h2 id="3-the-leadership-principles-16-as-listed-nov-2026">3. The Leadership Principles (16, as listed Nov 2026)</h2>
+<p>Every round has LP questions — <strong>2–3 per interviewer, 10–30 min of each round</strong>, always at least one.
+Principles named in the 2026 reports, with frequency: <strong>Learn and Be Curious (3), Ownership (3),
+Customer Obsession (3), Dive Deep (2), Deliver Results (2), Have Backbone; Disagree and Commit (2),
+Earn Trust (1)</strong>. Every round had ≥1 LP question.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Principle</th>
+<th>What the question sounds like</th>
+<th>Story type to bring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Customer Obsession</td>
+<td>"Tell me about a time you went beyond what was asked for a customer/user"</td>
+<td>shipped something users needed vs. what was asked</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ownership</td>
+<td>"A time you took responsibility beyond your role"</td>
+<td>fix-anything, end-to-end</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Invent and Simplify</td>
+<td>"A time you made something much simpler / cheaper"</td>
+<td>simplification, tooling</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Are Right, A Lot</td>
+<td>"A time you made a judgement call on incomplete data"</td>
+<td>decision + evidence + what happened</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Learn and Be Curious</td>
+<td>"Something you learned without being asked"</td>
+<td>self-taught skill that paid off</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hire and Develop the Best</td>
+<td>"A time you helped someone get better"</td>
+<td>mentoring, review quality</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Insist on the Highest Standards</td>
+<td>"A time you refused to accept a mediocre result"</td>
+<td>raising the bar, defect</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Think Big</td>
+<td>"A time you proposed a bigger solution than expected"</td>
+<td>scope expansion with a plan</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Bias for Action</td>
+<td>"A time you acted before you were certain"</td>
+<td>ship-then-fix, reversible decision</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Frugality</td>
+<td>"A time you did more with less"</td>
+<td>budget/constraint story</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Earn Trust</td>
+<td>"A time you gave/received hard feedback"</td>
+<td>honesty, credibility</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Dive Deep</td>
+<td>"A time you traced a problem to its root cause"</td>
+<td>debugging war story</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Have Backbone; Disagree and Commit</td>
+<td>"A time you disagreed with your manager/team and then committed"</td>
+<td>conflict + resolution</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Deliver Results</td>
+<td>"A time you delivered despite obstacles"</td>
+<td>deadline, death-march</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Strive to be Earth's Best Employer</td>
+<td>"A time you improved how the team worked"</td>
+<td>team/process improvement</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Success and Scale Bring Broad Scope</td>
+<td>"A time you considered the wider impact of a decision"</td>
+<td>downstream effects, ethics</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Story bank target: 8–10 stories</strong>, each covering 2–3 LPs. Write them in week 1 (see <code>02-lp-stories.md</code>).
+They will also ask: "Tell me about yourself" (60–90 s), "Why Amazon?", "A time you failed" (hard requirement —
+every candidate gets a failure question), "A disagreement", "A time you got it wrong".
+<strong>Some 2026 loops added a GenAI question to the behavioural section</strong> — have a short honest answer about how you
+use AI tools day to day and where you verify them.</p>
+<hr />
+<h2 id="4-how-candidates-get-rejected-from-the-same-reports">4. How candidates get rejected (from the same reports)</h2>
+<ul>
+<li>Solving in near-silence; saying the complexity only at the end (or never).</li>
+<li>Pseudocode / code that wouldn't compile; not walking the edge cases.</li>
+<li>Not dry-running on an example.</li>
+<li>HLD: jumping to a diagram without constraints; no storage choice or no failure plan; no trade-offs named.</li>
+<li>LLD: no extension point; the follow-up ("now add gift cards") forces a rewrite.</li>
+<li>LP: stories that are "we" not "I"; no numbers; no conflict; can't answer a follow-up "what did <em>you</em> do, and what happened?"</li>
+<li>Inconsistent work-style survey in the OA (trying to guess the "right" answer).</li>
+<li>Not asking the recruiter for another week when you needed it (they usually say yes).</li>
+</ul>
+<h2 id="5-questions-to-ask-them-have-23-ready">5. Questions to ask them (have 2–3 ready)</h2>
+<p>Pick from: <em>"How does this team measure success for this role at 6 months?" · "What's the most common
+reason things go slower than they should here?" · "How do you split ownership between this team and the
+adjacent teams?" · "What does growth from SDE II to SDE III look like on this team?" · "How does the team
+use the Operations/on-call rotation?"</em></p></section><section id="sec-01"><h1 id="the-30-day-plan">The 30-day plan</h1>
+<p><em>Shape: weekday <strong>ROCK = 60 min</strong>, Saturday <strong>deep block = 2–2.5 h</strong>, Sunday rest + weekly reset.
+That is ~8–10 h/week → 35–45 h over the month. Assume you will hit ~80% of days; missing one day is noise,
+missing two is the only real failure. <strong>Floor (any wrecked day): 10 min = one re-solve from memory + one LP story out loud.</strong></em></p>
+<p><strong>Rules for every DSA day</strong>
+- Pick ONE language (Python or Java — you have both in <code>~/notes/lld</code>) and never switch.
+- 45 min on the problem, <strong>no editorial for the first 15</strong>. After 15: read a hint, not the solution.
+- Say the approach out loud to the wall before you type. Dry-run on a small example before you call it done.
+- <strong>Any problem you fail goes on the re-solve list</strong> and is re-solved from memory after 3 days and again after 7.
+- Every Saturday starts with 5 min rewriting from memory what you got wrong that week.</p>
+<p><strong>Daily pebbles (15–20 min each, from the Life OS 1-rock-2-pebbles shape)</strong>
+- PEB1 — applications &amp; referrals (from Day 12): 3 referral messages + 5 applications a day.
+- PEB2 — one LP story aloud (90 seconds, timed), from Day 5.</p>
+<hr />
+<h2 id="week-1-baseline-story-bank-dsa-patterns-1">Week 1 — Baseline, story bank, DSA patterns 1</h2>
+<p><strong>Weekly outcome:</strong> a measured baseline; 12 raw story moments mined and 3 written; arrays / hashing /
+two pointers / sliding window / prefix-sums patterns recognised cold.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Task (60 min unless stated)</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Read <code>00-amazon-loop.md</code>. Then <strong>baseline</strong>: 2 LC mediums, 45 min total, timed, no hints. Log time, topic, how far you got.</td>
+<td>Baseline numbers written in the tracker</td>
+</tr>
+<tr>
+<td>D2</td>
+<td><strong>LP story mining</strong> (see <code>02-lp-stories.md</code> mining prompts). Write raw bullets for 12 career moments — ugly, no editing.</td>
+<td>12 raw moments on paper</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>DSA — hashing: <strong>Two Sum</strong>, <strong>Longest Consecutive Sequence</strong> (a 2026 reported question)</td>
+<td>Both solved; approach said aloud; complexity written</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>DSA — two pointers: <strong>3Sum</strong>, <strong>Container With Most Water</strong></td>
+<td>Both; edge cases (empty, duplicates) named</td>
+</tr>
+<tr>
+<td>D5</td>
+<td><strong>Write 3 LP stories</strong> (STAR-L, <code>02-lp-stories.md</code> template): an ownership story, a conflict/backbone story, a failure story</td>
+<td>3 stories in the bank, each with numbers</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>Sat 2.5 h</strong> — sliding window + prefix sums: <strong>Longest Substring Without Repeating Characters</strong>, <strong>Minimum Window Substring</strong>, <strong>Subarray Sum Equals K</strong>. Then 15 min: re-solve D3's failed one from memory</td>
+<td>3 solved; re-solve done</td>
+</tr>
+<tr>
+<td>D7</td>
+<td><strong>Rest + weekly reset.</strong> Floor only if you feel like it (one story aloud).</td>
+<td>Weekly review filled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="week-2-trees-graphs-lld-1-hld-framework-stories-46">Week 2 — Trees, graphs, LLD #1, HLD framework, stories 4–6</h2>
+<p><strong>Weekly outcome:</strong> all tree/graph templates written from memory; one LLD problem derived cold in 45 min
+using the 7-step method in <code>~/notes/lld/course/site/index.html</code>; 6 stories written; referral campaign started.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Task</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D8</td>
+<td>DSA — trees: <strong>Binary Tree Level Order Traversal</strong>, <strong>Lowest Common Ancestor of a Binary Tree</strong> (reported in a 2026 round)</td>
+<td>Both; iterative + recursive</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>DSA — BST: <strong>Validate Binary Search Tree</strong>, <strong>Kth Smallest Element in a BST</strong></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>DSA — graphs: <strong>Number of Islands</strong>, <strong>Course Schedule</strong> (reported in a 2026 OA/DSA round)</td>
+<td>Both (BFS + DFS + Kahn's)</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>DSA — heap/graph: <strong>K Closest Points to Origin</strong>, <strong>Rotting Oranges</strong></td>
+<td>Both; heap from scratch in your language once</td>
+</tr>
+<tr>
+<td>D12</td>
+<td><strong>Stories 4–6</strong> (learn-fast, dive-deep debugging, deliver-results). Also write <strong>"Tell me about yourself"</strong> (90 s) and <strong>"Why Amazon"</strong> (60 s). Start referral messages</td>
+<td>6 stories + intro scripts; 3 referral messages sent</td>
+</tr>
+<tr>
+<td>D13</td>
+<td><strong>Sat 2.5 h</strong> — LLD: read the 7-step derivation loop, then re-derive <strong>parking lot or Splitwise cold on paper (45 min)</strong>, then open <code>~/notes/lld/machine-coding/splitwise</code> and diff. Write the extension follow-up answers (e.g. "now add discounts / currencies") in 3 bullet points each</td>
+<td>1 LLD problem cold-derived + extension answers</td>
+</tr>
+<tr>
+<td>D14</td>
+<td><strong>Rest + weekly reset.</strong> Optionally 20 min: 1 easy tree problem.</td>
+<td>Weekly review filled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="week-3-binary-search-dp-hld-1-lld-2-first-mock-apply">Week 3 — Binary search, DP, HLD #1, LLD #2, first mock, APPLY</h2>
+<p><strong>Weekly outcome:</strong> binary-search and DP-one-liners; one HLD case delivered in 40 min with trade-offs said
+aloud; LLD return/refund done on paper; first timed mock recorded; Amazon application submitted.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Task</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D15</td>
+<td>DSA — binary search: <strong>Search in Rotated Sorted Array</strong> (reported), <strong>Koko Eating Bananas</strong>. <strong>Apply to Amazon today</strong> (referral first); rec notice</td>
+<td>2 solved + Amazon application in</td>
+</tr>
+<tr>
+<td>D16</td>
+<td>DSA — DP 1: <strong>Coin Change</strong>, <strong>Longest Increasing Subsequence</strong></td>
+<td>Both; state → transition → base case written before code</td>
+</tr>
+<tr>
+<td>D17</td>
+<td>DSA — DP 2: <strong>Ones and Zeroes</strong> (reported subset DP), <strong>Word Break</strong></td>
+<td>Both + complexity</td>
+</tr>
+<tr>
+<td>D18</td>
+<td><strong>HLD 1</strong> — read the 45-min script (<code>00-amazon-loop.md</code> §HLD), then do <strong>news feed with celebrity fan-out</strong> on one page: constraints → API → data model → fan-out → cache → failure</td>
+<td>One-page HLD written in ≤45 min</td>
+</tr>
+<tr>
+<td>D19</td>
+<td><strong>LLD 2</strong> — <strong>return/refund resolution system</strong> on paper 45 min (reported 2026 LLD): rules by category &amp; marketplace; say your extension points (strategy / rules interface) out loud; "now add gift cards" must be one new class</td>
+<td>Class sketch + 3 extension answers</td>
+</tr>
+<tr>
+<td>D20</td>
+<td><strong>Sat 2.5 h</strong> — <strong>Mock #1 (60 min, timed, recorded): DSA</strong>, then <strong>HLD music streaming</strong> 45 min on paper (search + recommendations, constraints first), then 30 min review: what you missed, what you'd change, write it down</td>
+<td>Mock log row filled; HLD one-pager; 3 lessons</td>
+</tr>
+<tr>
+<td>D21</td>
+<td><strong>Rest + weekly reset.</strong> Optionally 20 min: 1 re-solve from the failed list</td>
+<td>Weekly review filled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="week-4-second-third-mock-weakest-topics-pass-lp-polish-retest">Week 4 — Second + third mock, weakest-topics pass, LP polish, retest</h2>
+<p><strong>Weekly outcome:</strong> 2 mocks done + 1 recorded; all 8–10 stories at 90 seconds with numbers; weak-topic
+re-solves closed; 1-page "what I know now"; baseline retest ≥ baseline.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Task</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D22</td>
+<td><strong>HLD 2</strong> — <strong>ad server</strong> with priorities, show limits and cooldowns (reported 2026 Bar Raiser question): 45 min paper; or <strong>stock-broker order system</strong> if you prefer</td>
+<td>One-pager + trade-offs</td>
+</tr>
+<tr>
+<td>D23</td>
+<td><strong>Weakest-topic pass</strong> — 2 mediums from the topic with the most failures on your re-solve list; treat as interview (talk aloud, dry-run)</td>
+<td>2 solved + list updated</td>
+</tr>
+<tr>
+<td>D24</td>
+<td><strong>LLD 3</strong> — <strong>BookMyShow-style ticket booking</strong> on paper 45 min (reported 2026): locking, payment, seat states; then answer "extend to shows with dynamic pricing" in 3 bullets</td>
+<td>Class sketch + extension</td>
+</tr>
+<tr>
+<td>D25</td>
+<td><strong>LP rehearsal day</strong> — all stories aloud, 90 s each, recorded; count "I" vs "we"; pull out the number in each result. Write the 2 likeliest follow-ups per story</td>
+<td>All stories ≤90 s; follow-ups written</td>
+</tr>
+<tr>
+<td>D26</td>
+<td><strong>Mock #2 — full DSA round with Hermes (60 min)</strong>: 2 problems, you talk aloud, Hermes plays interviewer and scores you with the rubric. Then 15 min LP answers</td>
+<td>Mock log + score + 2 fixes</td>
+</tr>
+<tr>
+<td>D27</td>
+<td><strong>Sat 2.5 h</strong> — <strong>Mock #3 — HLD/Bar Raiser with Hermes (45 min)</strong> on a reported question + project deep-dive ("go 3 levels deep on one project"); then re-solve 2 failed problems from scratch (no notes) + 20 min review</td>
+<td>Mock log + 2 clean re-solves</td>
+</tr>
+<tr>
+<td>D28</td>
+<td><strong>Rest + weekly reset.</strong></td>
+<td>Weekly review filled</td>
+</tr>
+<tr>
+<td>D29</td>
+<td>Light day: 2 re-solves from memory; all LP stories aloud; write your 3 questions to ask the interviewer; logistics (ID, setup, resume copy, 1-page project summary)</td>
+<td>Interview checklist ticked</td>
+</tr>
+<tr>
+<td>D30</td>
+<td><strong>Baseline retest</strong> — same format as D1: 2 LC mediums, 45 min, timed, no hints. Compare. Write 1 page: patterns I now own, topics still weak, 3 fixes for the next 2 weeks</td>
+<td>Numbers vs D1; 1-page summary</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="done-definition-per-round-how-you-know-youre-ready">"Done" definition per round (how you know you're ready)</h2>
+<ul>
+<li><strong>DSA</strong> — a medium you have never seen, you can open with the pattern + complexity inside 10 minutes, write
+  it in the editor with correct syntax, and dry-run it on 2 examples without freezing.</li>
+<li><strong>LLD</strong> — 45 minutes on paper: 7-step derivation, class diagram, 2–3 design patterns chosen and justified,
+  and the "now add X" extension follow-up answered in one sentence (new interface, one new class).</li>
+<li><strong>HLD</strong> — 40 minutes one-page: constraints (QPS/size/latency) → API → data model → box diagram → storage
+  choice → cache → fan-out/skew → failure plan → 2 trade-offs named and chosen.</li>
+<li><strong>LP</strong> — 8–10 stories, each a 90-second STAR-L with numbers, an "I" that is really you, and a likely follow-up answered.</li>
+</ul>
+<h2 id="the-floor-day-any-wrecked-day-10-minutes-still-a-passing-day">The floor day (any wrecked day) — 10 minutes, still a passing day</h2>
+<ol>
+<li>Re-solve from memory one problem from your failed list (or re-open yesterday's). 5 min.</li>
+<li>Say one LP story aloud, 90 seconds. 5 min.</li>
+</ol>
+<h2 id="if-the-amazon-oa-lands-early">If the Amazon OA lands early</h2>
+<p>Take it — it's the same DSA level you've been practising. Don't postpone it: the OA is the cheapest
+gate in the process, and a pass gives you a recruiter call where you can then ask for your prep week.</p>
+<h2 id="after-day-30-the-two-weeks-before-the-loop-if-its-scheduled">After day 30 (the two weeks before the loop, if it's scheduled)</h2>
+<ul>
+<li>2 mocks/week (DSA, HLD/LLD) with Hermes or a peer.</li>
+<li>2 problems/day from the re-solve list only — no new topics.</li>
+<li>LP: one rehearsal pass through the whole bank every 2 days.</li>
+<li>Practical: laptop + quiet room for the video rounds; have your project 1-pager and questions in front of you.</li>
+</ul></section><section id="sec-02"><h1 id="lp-story-bank-star-l">LP story bank — STAR-L</h1>
+<p><em>Amazon asks 2–3 behavioural questions per interviewer, in every round (10–30 min each). Every answer
+is scored against the 16 Leadership Principles. You need <strong>8–10 stories</strong>, not 16 — each story covers 2–3 LPs.</em></p>
+<h2 id="the-template-write-in-this-order-exactly">The template (write in this order, exactly)</h2>
+<p><strong>STAR-L = Situation · Task · Action · Result · Learning</strong> — 90 seconds spoken.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Lines</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>1–2</td>
+<td>Context in one sentence. Project, team, scale. No history lesson.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>1</td>
+<td>What <em>you</em> were responsible for. Say "I".</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>3–4</td>
+<td><strong>What you personally did</strong>, in order. Decisions, trade-offs, who you persuaded. The interviewer is scoring this part.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>1–2</td>
+<td><strong>Numbers.</strong> %, latency, users, hours saved, incidents avoided, dates. If you don't know, estimate and say "approx".</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>1</td>
+<td>What you'd do differently / what you learned. Every story needs one.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rules that get people rejected</strong>
+- Say <strong>"I"</strong>, not "we". Talk about the team only for context.
+- A story with <strong>no conflict, no failure, or no number</strong> is a weak story.
+- Have the answer to "<strong>what did <em>you</em> personally do, and what happened?</strong>" ready for every story — they will dig.
+- Don't claim a principle by name ("that shows Ownership"); let the interviewer name it.
+- Tell the truth. The Bar Raiser is trained to find a story that collapses under a follow-up. A real, smaller story beats an inflated one.</p>
+<hr />
+<h2 id="story-bank-fill-this-table-in-week-1-target-810-rows">Story bank — fill this table in week 1 (target 8–10 rows)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title (one line)</th>
+<th>LPs it covers</th>
+<th>S</th>
+<th>T</th>
+<th>A</th>
+<th>R (number)</th>
+<th>L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>Ownership; Deliver Results</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>Have Backbone; Disagree and Commit</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>Dive Deep (debugging / root cause)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td>Customer Obsession</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td>Learn and Be Curious</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td>Insist on the Highest Standards</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td></td>
+<td>Bias for Action; Invent and Simplify</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td>Earn Trust (hard feedback)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td></td>
+<td>Failure / got it wrong</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td>Think Big; Are Right, A Lot</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Must-have story types</strong> (Amazon asks these outright): a <strong>failure</strong>, a <strong>conflict/disagreement</strong>, a story where you
+<strong>went beyond the ask for a user</strong>, a story where you <strong>drove something with no authority</strong>, and one <strong>project you can go
+3 levels deep on</strong> (the Bar Raiser's favourite).</p>
+<hr />
+<h2 id="story-mining-12-raw-moments-from-your-career-do-this-on-day-2-60-min">Story mining — 12 raw moments from your career (do this on Day 2, 60 min)</h2>
+<p>Write one ugly line per prompt. Answer from memory, no editing.</p>
+<ol>
+<li>A time I shipped something under a deadline that wasn't going to make it.</li>
+<li>A time I said "no" or disagreed with my manager, TL or a teammate.</li>
+<li>A time I found a bug nobody else could — and how I found it.</li>
+<li>A time I fixed something that wasn't my job.</li>
+<li>A time I made something much simpler / cheaper / faster than the way it was being done.</li>
+<li>A time I learned a tool or domain on my own and used it within days.</li>
+<li>A time I refused to ship something that wasn't good enough (or pushed back on a mediocre plan).</li>
+<li>A time I got feedback that stung — what I did with it.</li>
+<li>A time I was wrong; what I did when I found out.</li>
+<li>A time I helped a teammate or raised the bar for the team.</li>
+<li>A time I had incomplete data and had to make the call.</li>
+<li>A time the impact was bigger than my piece of it (downstream/other teams/users).</li>
+</ol>
+<p>Then pick the best 8; for each, write the STAR-L. 90 seconds. Force a number into every R.</p>
+<hr />
+<h2 id="rehearsal-protocol-daily-peb2-5-min">Rehearsal protocol (daily PEB2, 5 min)</h2>
+<ol>
+<li>Pick one story. Timer 90 s. Say it out loud — to the wall or record it.</li>
+<li>Play it back: count "I" vs "we"; check there is a number in R; check there is conflict/tension.</li>
+<li>Answer one follow-up you'd hate: <em>"what exactly did you do?", "what was the measurement?", "what would you do differently?"</em></li>
+<li>Shorten: remove every sentence that isn't S/T/A/R/L.</li>
+</ol>
+<p><strong>The two written scripts</strong> (write Day 12, rehearse weekly):
+- <strong>"Tell me about yourself"</strong> — 90 s: current role → the two projects you're proud of (numbers) → why this role.
+- <strong>"Why Amazon?"</strong> — 60 s: one specific thing about the team/product + one about the principles in action. Not "great culture".</p>
+<p><strong>2026 addition:</strong> have a 60-second honest answer to <em>"how do you use AI tools/agents in your work?"</em> — what you use
+them for, what you verify yourself, one example where it saved time or caused a bug you caught. (Some 2026 loops
+added a GenAI question to the behavioural part.)</p>
+<hr />
+<h2 id="where-each-lp-maps-for-the-follow-up-which-principle-is-this">Where each LP maps (for the follow-up "which principle is this?")</h2>
+<p>Ownership · Customer Obsession · Invent and Simplify · Are Right, A Lot · Learn and Be Curious · Hire and Develop
+the Best · Insist on the Highest Standards · Think Big · Bias for Action · Frugality · Earn Trust · Dive Deep ·
+Have Backbone; Disagree and Commit · Deliver Results · Strive to be Earth's Best Employer · Success and Scale Bring
+Broad Scope.</p>
+<p>The ones 2026 SDE-II candidates reported most: <strong>Learn and Be Curious, Ownership, Customer Obsession, Dive Deep,
+Deliver Results, Have Backbone; Disagree and Commit, Earn Trust.</strong></p></section><section id="sec-03"><h1 id="tracker-30-days">Tracker — 30 days</h1>
+<p><em>Copy the block for each day, or tick in place. Floor day = 10 min = one re-solve + one LP story aloud.
+Weekly score: days with Floor hit ≥ 5 of 7 → a winning week.</em></p>
+<h2 id="daily">Daily</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Date</th>
+<th>ROCK (what)</th>
+<th>Floor hit?</th>
+<th>Rest?</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>baseline: ___ / 2 in 45m</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>weekly reset</td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>stories 4–6; referrals started</td>
+</tr>
+<tr>
+<td>13</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>LLD #1</td>
+</tr>
+<tr>
+<td>14</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>weekly reset</td>
+</tr>
+<tr>
+<td>15</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>Amazon APPLIED</td>
+</tr>
+<tr>
+<td>16</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>HLD #1</td>
+</tr>
+<tr>
+<td>19</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>LLD #2</td>
+</tr>
+<tr>
+<td>20</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>Mock #1 + HLD</td>
+</tr>
+<tr>
+<td>21</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>weekly reset</td>
+</tr>
+<tr>
+<td>22</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>HLD #2</td>
+</tr>
+<tr>
+<td>23</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>weakest topic</td>
+</tr>
+<tr>
+<td>24</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>LLD #3</td>
+</tr>
+<tr>
+<td>25</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>LP rehearsal</td>
+</tr>
+<tr>
+<td>26</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>Mock #2 (DSA)</td>
+</tr>
+<tr>
+<td>27</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>Mock #3 (HLD)</td>
+</tr>
+<tr>
+<td>28</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>weekly reset</td>
+</tr>
+<tr>
+<td>29</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>light + logistics</td>
+</tr>
+<tr>
+<td>30</td>
+<td></td>
+<td></td>
+<td>☐</td>
+<td>☐</td>
+<td>baseline retest</td>
+</tr>
+</tbody>
+</table>
+<h2 id="problem-log-failed-re-solve-after-3-7-days">Problem log (failed → re-solve after 3 &amp; 7 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Topic</th>
+<th>First attempt (mins / got?)</th>
+<th>Re-solve +3 (✓/✗)</th>
+<th>Re-solve +7 (✓/✗)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mock-log">Mock log</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Date</th>
+<th>Round (DSA / LLD / HLD / Bar Raiser)</th>
+<th>Score /5</th>
+<th>What they'd reject me for</th>
+<th>Fix by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>DSA (D20)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>DSA (D26)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>HLD/Bar Raiser (D27)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="weekly-review-sunday-5-min-inside-life-os-reset">Weekly review (Sunday, 5 min inside Life OS reset)</h2>
+<ol>
+<li>Days with floor hit: ___ / 7.</li>
+<li>Most-failed topic this week: ____________ → the next week's weak-topic block.</li>
+<li>One thing to change in the plan: ____________ (if it's "the whole plan", stop — that's procrastination).</li>
+<li>Applications sent: ___ · referrals: ___ · replies: ___.</li>
+</ol></section></main>
+</div></body></html>
